@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وثائق تطوير البرمجيات والـ UI/UX - لوحة التحكم الاحترافية</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='%23FF6600' d='M448 64c26.5 0 48 21.5 48 48V400c0 26.5-21.5 48-48 48H64c-26.5 0-48-21.5-48-48V112C16 85.5 37.5 64 64 64H448z'/></svg>">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts for Arabic -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Configuration matching user identity -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0C0F2B',       
+                            navyLight: '#131638',  
+                            navyDark: '#23282D',   
+                            orange: '#FF6600',     
+                            slate: '#2F3E5E',      
+                            slateLight: '#4E4F5E', 
+                            green: '#49E670',      
+                            purple: '#A886CD',     
+                            gray: '#808285',       
+                            lightGray: '#9C9C9C',  
+                            white: '#FFFFFF',
+                            teal: '#14B8A6',
+                            rose: '#F43F5E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0C0F2B; }
+        ::-webkit-scrollbar-thumb { background: #2F3E5E; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #FF6600; }
+        
+        /* Interactive Card Hover */
+        .card-hover { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(255, 102, 0, 0.15);
+            border-color: rgba(255, 102, 0, 0.3);
+            background: linear-gradient(180deg, rgba(19, 22, 56, 0.9) 0%, rgba(26, 30, 77, 0.9) 100%);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in { animation: fadeInUp 0.8s ease-out forwards; }
+
+        .space-bg {
+            background-image: 
+                radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 80px 70px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 150px 160px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 250px 40px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 300px 120px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 400px 90px, rgba(255,102,0,0.5), rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 450px 200px, #ffffff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 500px 300px;
+        }
+
+        body { font-weight: 400; }
+        h1, h2, h3, h4 { font-weight: 600; }
+        i { opacity: 0.9; }
+
+        /* Smooth Tab Transition */
+        .tab-content {
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        .tab-content.hidden {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-brand-navy text-brand-lightGray font-sans antialiased selection:bg-brand-orange selection:text-brand-white relative min-h-screen overflow-x-hidden">
+
+    <!-- Space Background Layers -->
+    <div class="fixed inset-0 z-[-2] bg-brand-navy"></div>
+    <div class="fixed inset-0 z-[-1] space-bg pointer-events-none opacity-20"></div>
+    <div class="fixed top-[-10%] right-[-5%] w-[40rem] h-[40rem] bg-brand-purple/5 rounded-full blur-[120px] pointer-events-none z-[-1]"></div>
+    <div class="fixed bottom-[-10%] left-[-10%] w-[30rem] h-[30rem] bg-brand-orange/5 rounded-full blur-[100px] pointer-events-none z-[-1]"></div>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-4 md:px-6 py-10 space-y-12 relative z-10">
+
+        <!-- Top Header Panel -->
+        <header class="flex flex-col items-center text-center space-y-6 border-b border-brand-slate/40 pb-8">
+            <div class="mb-2 bg-brand-navyLight/60 p-4 rounded-2xl backdrop-blur-sm border border-brand-slate/30 text-brand-orange text-3xl">
+                <i class="fas fa-cubes-stacked"></i>
+            </div>
+            <div class="space-y-3">
+                <span class="bg-brand-orange/10 text-brand-orange border border-brand-orange/30 text-xs px-4 py-1.5 rounded-full font-semibold">وثائق المشروعات الرقمية الاحترافية</span>
+                <h1 class="text-3xl md:text-4xl text-brand-white leading-relaxed">
+                    الدليل المتكامل لمتطلبات المشاريع البرمجية <br>
+                    <span class="text-brand-orange">وهندسة واجهات وتجربة المستخدم UI/UX</span>
+                </h1>
+            </div>
+            <p class="text-sm md:text-base text-brand-lightGray max-w-2xl leading-loose">
+                مستندات جاهزة ومنظمة لتحديد نطاق العمل البرمجي مع العملاء، وتوجيه فرق التصميم والتطوير داخلياً لضمان جودة المخرجات الرقمية الفائقة وفق أحدث المعايير التقنية.
+            </p>
+        </header>
+
+        <!-- Interactive Tab Navigation -->
+        <div class="sticky top-4 z-40 max-w-xl mx-auto bg-brand-navyLight/90 backdrop-blur-lg p-2 rounded-2xl border border-brand-slate/40 flex justify-between shadow-2xl gap-2">
+            <button id="tab1-btn" onclick="switchTab(1)" class="flex-1 py-3 px-4 rounded-xl text-xs md:text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 text-brand-white bg-brand-orange shadow-md">
+                <i class="fas fa-file-invoice text-sm"></i>
+                <span>متطلبات العميل (صفحة 1)</span>
+            </button>
+            <button id="tab2-btn" onclick="switchTab(2)" class="flex-1 py-3 px-4 rounded-xl text-xs md:text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 text-brand-lightGray hover:text-brand-white">
+                <i class="fas fa-compass-drafting text-sm"></i>
+                <span>ملف الـ UI/UX الداخلي (صفحة 2)</span>
+            </button>
+        </div>
+
+
+        <!-- ==================== PAGE 1 CONTENT: CLIENT REQUIREMENTS ==================== -->
+        <div id="page1" class="tab-content active space-y-16 animate-fade-in">
+            
+            <!-- Intro Card -->
+            <section class="bg-brand-navyLight/40 backdrop-blur-md border border-brand-slate/40 rounded-xl p-6 md:p-8 card-hover">
+                <div class="flex flex-col md:flex-row gap-6 items-start">
+                    <div class="bg-brand-navy p-4 rounded-xl border border-brand-orange/30 text-brand-orange">
+                        <i class="fas fa-clipboard-question text-3xl"></i>
+                    </div>
+                    <div class="space-y-2">
+                        <h2 class="text-xl text-brand-white">مستند تحديد متطلبات العميل (Project Requirements Form)</h2>
+                        <p class="text-sm text-brand-lightGray leading-relaxed">
+                            يُرسل هذا الملف للعميل قبل البدء الفعلي في البرمجة لتحديد الأهداف، الميزات الأساسية، ونطاق العمل البرمجي بدقة متناهية، تلافياً لأي تعديلات عشوائية مستقبلية.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1. General Info & Core Features -->
+            <section class="space-y-8">
+                <div class="text-center">
+                    <h2 class="text-2xl text-brand-white mb-2">أولاً وثانياً: معلومات المشروع والخصائص الأساسية</h2>
+                    <p class="text-sm text-brand-gray">تفصيل بنية المنصة المطلوبة وأدوار المستخدمين المتوقعة</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- General Info Card -->
+                    <div class="bg-brand-navyLight/30 border border-brand-slate/30 rounded-xl p-6 md:p-8 card-hover">
+                        <h3 class="text-lg text-brand-white mb-6 flex items-center gap-3">
+                            <i class="fas fa-info-circle text-brand-orange text-sm"></i> معلومات عامة عن المشروع
+                        </h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3 text-sm leading-relaxed">
+                                <i class="fas fa-minus text-brand-orange mt-1.5 text-xs"></i>
+                                <span><strong class="text-brand-white">اسم وطبيعة المشروع:</strong> تحديد الاسم المقترح ونبذة موجزة تصف فكرة عمل المنصة والهدف الأساسي منها.</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-sm leading-relaxed">
+                                <i class="fas fa-minus text-brand-orange mt-1.5 text-xs"></i>
+                                <span><strong class="text-brand-white">الجمهور المستهدف:</strong> تحديد شرائح المستخدمين (أفراد B2C، شركات B2B، فئات عمرية محددة، أو نطاق جغرافي معين).</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-sm leading-relaxed">
+                                <i class="fas fa-minus text-brand-orange mt-1.5 text-xs"></i>
+                                <span><strong class="text-brand-white">نموذج العمل الربحي:</strong> هل تعتمد المنصة على الاشتراكات الدورية، العمولات على العمليات، أم البيع المباشر للمنتجات والخدمات؟</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Core Features Card -->
+                    <div class="bg-brand-navyLight/30 border border-brand-slate/30 rounded-xl p-6 md:p-8 card-hover">
+                        <h3 class="text-lg text-brand-white mb-6 flex items-center gap-3">
+                            <i class="fas fa-star text-brand-teal text-sm"></i> المتطلبات الوظيفية (Core Features)
+                        </h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3 text-sm leading-relaxed">
+                                <i class="fas fa-user-gear text-brand-teal mt-1 text-xs"></i>
+                                <span><strong class="text-brand-white">صلاحيات وأدوار المستخدمين:</strong> حصر كامل لأنواع الحسابات (أمثلة: لوحة العميل، لوحة المزود، حساب المندوب، الإدارة العليا).</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-sm leading-relaxed">
+                                <i class="fas fa-arrow-right-to-bracket text-brand-teal mt-1 text-xs"></i>
+                                <span><strong class="text-brand-white">آلية التسجيل والدخول:</strong> تحديد طرق الوصول (البريد، رقم الجوال مع OTP، أو الربط مع حسابات Apple/Google).</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-sm leading-relaxed">
+                                <i class="fas fa-sliders text-brand-teal mt-1 text-xs"></i>
+                                <span><strong class="text-brand-white">الميزات المتقدمة:</strong> مثل أنظمة المحادثات الفورية (Chat)، محركات البحث والفلاتر الذكية، أو أنظمة التتبع ونقاط الـ GPS.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Integrations & Technical Specs -->
+            <section class="space-y-8">
+                <div class="text-center">
+                    <h2 class="text-2xl text-brand-white mb-2">ثالثاً ورابعاً: الربط الخارجي والمواصفات الفنية</h2>
+                    <p class="text-sm text-brand-gray">بناء التكاملات الرقمية وتحديد بيئات التشغيل المطلوبة للمنصة</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Integration 1 -->
+                    <div class="bg-brand-navyLight/30 border border-brand-slate/30 p-5 rounded-xl card-hover flex flex-col">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="bg-brand-navy p-3 rounded-lg"><i class="fas fa-credit-card text-brand-orange text-lg"></i></div>
+                            <h3 class="text-base text-brand-white font-medium">1. بوابات الدفع الإلكتروني</h3>
+                        </div>
+                        <p class="text-xs text-brand-lightGray leading-loose flex-grow">
+                            تحديد وسائل الدفع المطلوبة (Mada, Visa, Apple Pay) واختيار مزود الخدمة المناسب (مثل Moyasar, Stripe, PayTabs) لربط الـ APIs برمجياً.
+                        </p>
+                        <div class="mt-auto border-t border-brand-slate/40 pt-3 text-[11px] text-brand-gray">
+                            <i class="fas fa-circle-info text-brand-green ml-1"></i> يتطلب توفير وثائق الربط وحساب تجاري مفعل.
+                        </div>
+                    </div>
+
+                    <!-- Integration 2 -->
+                    <div class="bg-brand-navyLight/30 border border-brand-slate/30 p-5 rounded-xl card-hover flex flex-col">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="bg-brand-navy p-3 rounded-lg"><i class="fas fa-truck text-brand-purple text-lg"></i></div>
+                            <h3 class="text-base text-brand-white font-medium">2. خدمات الشحن والرسائل</h3>
+                        </div>
+                        <p class="text-xs text-brand-lightGray leading-loose flex-grow">
+                            تحديد شركات اللوجستيات المطلوبة لتتبع الشحنات (مثل Aramex, SMSA) واختيار بوابة رسائل التحقق النصية SMS (مثل Twilio, Unifonic).
+                        </p>
+                        <div class="mt-auto border-t border-brand-slate/40 pt-3 text-[11px] text-brand-gray">
+                            <i class="fas fa-circle-info text-brand-green ml-1"></i> تؤثر مباشرة على تدفق تجربة إتمام الطلب الشاملة.
+                        </div>
+                    </div>
+
+                    <!-- Integration 3 -->
+                    <div class="bg-brand-navyLight/30 border border-brand-slate/30 p-5 rounded-xl card-hover flex flex-col">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="bg-brand-navy p-3 rounded-lg"><i class="fas fa-laptop-code text-brand-teal text-lg"></i></div>
+                            <h3 class="text-base text-brand-white font-medium">3. البيئة البرمجية المستهدفة</h3>
+                        </div>
+                        <p class="text-xs text-brand-lightGray leading-loose flex-grow">
+                            تحديد طبيعة النظام: هل هو موقع ويب متجاوب (Web Application)، تطبيق جوال هجين (Cross-Platform)، أم تطبيقات ناتية مستقلة (Native iOS / Android)؟
+                        </p>
+                        <div class="mt-auto border-t border-brand-slate/40 pt-3 text-[11px] text-brand-gray">
+                            <i class="fas fa-circle-info text-brand-green ml-1"></i> تحدد التكلفة المالية والجدول الزمني للإطلاق.
+                        </div>
+                    </div>
+
+                    <!-- Integration 4 -->
+                    <div class="bg-brand-navyLight/30 border border-brand-slate/30 p-5 rounded-xl card-hover flex flex-col">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="bg-brand-navy p-3 rounded-lg"><i class="fas fa-language text-brand-rose text-lg"></i></div>
+                            <h3 class="text-base text-brand-white font-medium">4. اللغات والهوية المرئية</h3>
+                        </div>
+                        <p class="text-xs text-brand-lightGray leading-loose flex-grow">
+                            تحديد اللغات المطلوبة (عربي، إنجليزي، أو متعدد اللغات)، وتأكيد جاهزية الهوية البصرية، الشعارات، وملفات Figma المصدرية قبل البرمجة.
+                        </p>
+                        <div class="mt-auto border-t border-brand-slate/40 pt-3 text-[11px] text-brand-gray">
+                            <i class="fas fa-circle-info text-brand-green ml-1"></i> تمنع حدوث انزياحات بصرية أثناء هندسة الواجهات.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+
+        <!-- ==================== PAGE 2 CONTENT: INTERNAL UI/UX BRIEF ==================== -->
+        <div id="page2" class="tab-content hidden space-y-16 animate-fade-in">
+            
+            <!-- Intro Card Page 2 -->
+            <div class="text-center">
+                <span class="bg-brand-purple/15 text-brand-purple border border-brand-purple/30 text-xs px-4 py-1.5 rounded-full font-semibold"><i class="fas fa-compass-drafting ml-1"></i> دليل التصميم الداخلي</span>
+                <h2 class="text-2xl text-brand-white mt-3 mb-2">ملف المتطلبات الداخلي لفريق الـ UI/UX</h2>
+                <p class="text-sm text-brand-gray">تنظيم أبحاث تجربة المستخدم، بناء الأنظمة المرئية، وآلية التسليم البرمجي (Hand-off)</p>
+            </div>
+
+            <!-- 1. UX Research Phase -->
+            <section class="bg-brand-navyLight/40 backdrop-blur-md border border-brand-slate/40 rounded-xl p-6 md:p-8 card-hover">
+                <div class="flex flex-col md:flex-row gap-6 items-start">
+                    <div class="bg-brand-navy p-4 rounded-xl border border-brand-purple/30 text-brand-purple self-start md:self-auto">
+                        <i class="fas fa-bezier-curve text-3xl"></i>
+                    </div>
+                    <div class="space-y-4 flex-grow">
+                        <h3 class="text-lg text-brand-white font-semibold">1. مرحلة أبحاث وهندسة تجربة المستخدم (UX Phase)</h3>
+                        <p class="text-sm text-brand-lightGray leading-relaxed">
+                            تركز هذه المرحلة الاستراتيجية على دراسة سلوك المستخدم وبناء تدفقات منطقية سهلة الاستخدام تضمن رفع نسب التحويل وتقليل نسب الارتداد داخل المنصة الرقمية.
+                        </p>
+                        
+                        <div class="border-t border-brand-slate/40 pt-4 mt-2">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div class="bg-brand-navy/60 p-4 rounded-lg border border-brand-slate/30">
+                                    <span class="text-brand-orange text-xs font-semibold block mb-2"><i class="fas fa-magnifying-glass-chart ml-1"></i> تحليل المنافسين</span>
+                                    <p class="text-[11px] text-brand-gray leading-relaxed">دراسة سلوك وتدفق 3 منصات منافسة على الأقل لاستخراج نقاط القوة وتجنب العيوب الوظيفية.</p>
+                                </div>
+                                <div class="bg-brand-navy/60 p-4 rounded-lg border border-brand-slate/30">
+                                    <span class="text-brand-teal text-xs font-semibold block mb-2"><i class="fas fa-sitemap ml-1"></i> بنية المعلومات وهندسة المعمارية</span>
+                                    <p class="text-[11px] text-brand-gray leading-relaxed">رسم خريطة الموقع الشاملة (Information Architecture) وبناء تدفقات مسار الدفع والتسجيل (User Flows).</p>
+                                </div>
+                                <div class="bg-brand-navy/60 p-4 rounded-lg border border-brand-slate/30">
+                                    <span class="text-brand-purple text-xs font-semibold block mb-2"><i class="fas fa-circle-exclamation ml-1"></i> معالجة الحالات الخاصة</span>
+                                    <p class="text-[11px] text-brand-gray leading-relaxed">تصميم واجهات الحالات الحرجة والخطأ (Edge Cases) مثل انقطاع الاتصال بالإنترنت، وحقول الإدخال الفارغة.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. UI System & Style Guide -->
+            <section class="bg-brand-navyLight/40 backdrop-blur-md border border-brand-slate/40 rounded-xl p-6 md:p-8 card-hover">
+                <div class="flex flex-col md:flex-row gap-6 items-start">
+                    <div class="bg-brand-navy p-4 rounded-xl border border-brand-teal/30 text-brand-teal self-start md:self-auto">
+                        <i class="fas fa-palette text-3xl"></i>
+                    </div>
+                    <div class="space-y-4 flex-grow">
+                        <h3 class="text-lg text-brand-white font-semibold">2. نظام التصميم والواجهات المرئية (UI Phase & Style Guide)</h3>
+                        <p class="text-sm text-brand-lightGray leading-relaxed">
+                            بناء الـ Design System الشامل لتوحيد مظهر البراند رقمياً وضمان التناسق الهندسي والجمالي بين جميع مكونات وواجهات التطبيق أو الموقع.
+                        </p>
+                        
+                        <div class="border-t border-brand-slate/40 pt-4 mt-2">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <ul class="space-y-3 text-xs text-brand-lightGray">
+                                    <li class="flex items-center gap-2">
+                                        <i class="fas fa-droplet text-brand-teal text-[10px]"></i>
+                                        <span><strong class="text-brand-white">بلوحة الألوان (Color Palette):</strong> تحديد الألوان الأساسية، الثانوية، وحالات النظام المتعددة بدقة.</span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <i class="fas fa-font text-brand-teal text-[10px]"></i>
+                                        <span><strong class="text-brand-white">هندسة الخطوط (Typography):</strong> اعتماد خطوط ويب حديثة ومقروءة (مثال: Cairo, Inter) وتحديد أحجامها بالـ Rem.</span>
+                                    </li>
+                                </ul>
+                                <ul class="space-y-3 text-xs text-brand-lightGray">
+                                    <li class="flex items-center gap-2">
+                                        <i class="fas fa-border-all text-brand-teal text-[10px]"></i>
+                                        <span><strong class="text-brand-white">شبكة القياسات (Grid Systems):</strong> الاعتماد الإجباري على شبكة قياس 8pt لضمان دقة الهوامش والمسافات.</span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <i class="fas fa-moon text-brand-teal text-[10px]"></i>
+                                        <span><strong class="text-brand-white">الوضع الداكن والتجاوب:</strong> بناء واجهات مرنة تدعم الـ Dark Mode، وتتوافق مع كافة شاشات الهواتف بمرونة.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Hand-off Analysis & Workflow -->
+            <section class="space-y-6">
+                <div class="text-center">
+                    <h3 class="text-xl text-brand-white">3. تسليم التصاميم للمطورين (Design Hand-off)</h3>
+                    <p class="text-sm text-brand-gray">آلية تحويل ملفات التصاميم الرسومية إلى أكواد برمجية نظيفة دون خسارة تفاصيل الجودة</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Steps and specs -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="bg-brand-navyLight/30 border border-brand-slate/30 p-6 rounded-xl space-y-4">
+                            <h4 class="text-sm text-brand-orange font-semibold border-b border-brand-slate/40 pb-2"><i class="fas fa-folder-open ml-1"></i> معايير تنظيم ملفات Figma الداخلي:</h4>
+                            <ul class="space-y-3 text-xs text-brand-lightGray leading-relaxed">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-brand-green mt-0.5"></i>
+                                    <span>تسمية الطبقات (Layers) والإطارات (Frames) بلغة إنجليزية واضحة ومنطقية تسهل قراءتها.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-brand-green mt-0.5"></i>
+                                    <span>تحويل كافة الأيقونات والعناصر الرسومية والشعارات إلى صيغة Vector / SVG قابلة للتصدير الفوري.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-brand-green mt-0.5"></i>
+                                    <span>توفير روابط النماذج التفاعلية الحية (Interactive Prototypes) لمشاهدة الحركة وتأثيرات الانتقال.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Dashboard representation matching your template layout -->
+                    <div class="lg:col-span-7 bg-brand-navyLight/50 p-4 md:p-6 rounded-2xl border border-brand-slate/40 space-y-4 relative overflow-hidden">
+                        <div class="flex items-center justify-between border-b border-brand-slate/40 pb-4">
+                            <div>
+                                <h4 class="text-brand-white text-sm font-semibold flex items-center gap-2">
+                                    <i class="fas fa-square-poll-vertical text-brand-green"></i>
+                                    <span>مؤشرات قياس الجودة للتسليم البرمجي</span>
+                                </h4>
+                                <p class="text-[11px] text-brand-gray mt-1">المعايير المعتمدة داخلياً قبل اعتماد المخططات والواجهات الرسومية</p>
+                            </div>
+                            <span class="bg-brand-green/10 text-brand-green border border-brand-green/30 text-xs px-3 py-1 rounded-full font-bold">معتمد 100%</span>
+                        </div>
+
+                        <!-- Mini Cards -->
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="bg-brand-navy/60 p-3 rounded-xl border border-brand-green/20">
+                                <span class="block text-lg text-brand-green font-bold">100%</span>
+                                <span class="text-[9px] md:text-xs text-brand-lightGray block mt-0.5">تطابق المكونات</span>
+                            </div>
+                            <div class="bg-brand-navy/60 p-3 rounded-xl border border-brand-green/20">
+                                <span class="block text-lg text-brand-green font-bold">8pt</span>
+                                <span class="text-[9px] md:text-xs text-brand-lightGray block mt-0.5">دقة المسافات</span>
+                            </div>
+                            <div class="bg-brand-navy/60 p-3 rounded-xl border border-brand-green/20">
+                                <span class="block text-lg text-brand-green font-bold">SVG</span>
+                                <span class="text-[9px] md:text-xs text-brand-lightGray block mt-0.5">جاهزية التصدير</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-brand-navy/80 rounded-xl border border-brand-slate/40 text-xs text-brand-lightGray leading-loose">
+                            <i class="fas fa-quote-right text-brand-orange ml-1"></i>
+                            إن الالتزام الصارم بهذا الملف الداخلي يضمن اختصار 40% من الوقت المستهلك في كتابة أكواد الـ CSS وتطوير الواجهات الأمامية (Front-end Development)، ويحقق التطابق الكامل بين رؤية المصمم ومخرجات المبرمج.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+
+        <!-- ==================== COMMON FOOTER & CONCLUSION ==================== -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6">
+            <div class="bg-brand-navyLight/30 border border-brand-slate/40 rounded-xl p-6 md:p-8 flex flex-col card-hover">
+                <h3 class="text-lg text-brand-white mb-4">الأثر الاستراتيجي لتطبيق الوثائق</h3>
+                <p class="text-xs text-brand-gray mb-6 leading-relaxed">يساهم تنظيم المتطلبات وهندسة تجربة المستخدم في حماية مشاريعكم البرمجية من:</p>
+                <ul class="space-y-3 text-xs md:text-sm flex-grow">
+                    <li class="flex items-center gap-3 text-xs"><i class="fas fa-chevron-left text-[10px] text-brand-orange"></i> تشتت نطاق العمل البرمجي وتأخر مواعيد التسليم.</li>
+                    <li class="flex items-center gap-3 text-xs"><i class="fas fa-chevron-left text-[10px] text-brand-orange"></i> سوء الفهم المتبادل مع العملاء حول الميزات المطلوبة.</li>
+                    <li class="flex items-center gap-3 text-xs"><i class="fas fa-chevron-left text-[10px] text-brand-orange"></i> العشوائية البصرية في الواجهات وصعوبة استخدام التطبيقات.</li>
+                </ul>
+            </div>
+
+            <div class="bg-brand-navyLight/60 border border-brand-orange/40 rounded-xl p-6 md:p-8 flex flex-col card-hover relative overflow-hidden justify-center text-center">
+                <div class="absolute -top-10 -right-10 text-brand-orange/5 text-9xl"><i class="fas fa-square-check"></i></div>
+                <div class="relative z-10 space-y-4">
+                    <div class="w-12 h-12 bg-brand-orange/10 text-brand-orange rounded-full mx-auto flex items-center justify-center text-xl">
+                        <i class="fas fa-circle-check"></i>
+                    </div>
+                    <h3 class="text-lg text-brand-white font-bold">جاهزية تامة للمشروعات الرقمية الكبرى</h3>
+                    <p class="text-xs text-brand-lightGray leading-relaxed">
+                        باستخدام هذين الملفين، تنتقل أعمالكم البرمجية إلى مستوى الشركات الكبرى، حيث يصبح العمل مبنياً على أسس واضحة وموثقة تضمن إرضاء العميل وراحة فريق التطوير.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center pt-8 border-t border-brand-slate/40 space-y-2">
+            <p class="text-sm text-brand-white">نظام التوثيق المتكامل للمشروعات والتطبيقات الرقمية</p>
+            <p class="text-xs text-brand-gray">جميع الحقوق محفوظة &copy; 2026</p>
+        </footer>
+
+    </main>
+
+    <!-- Page Interactive Scripts -->
+    <script>
+        function switchTab(pageNum) {
+            const tab1Btn = document.getElementById('tab1-btn');
+            const tab2Btn = document.getElementById('tab2-btn');
+            const page1 = document.getElementById('page1');
+            const page2 = document.getElementById('page2');
+
+            if (pageNum === 1) {
+                // Style Active Button
+                tab1Btn.className = "flex-1 py-3 px-4 rounded-xl text-xs md:text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 text-brand-white bg-brand-orange shadow-md";
+                tab2Btn.className = "flex-1 py-3 px-4 rounded-xl text-xs md:text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 text-brand-lightGray hover:text-brand-white";
+                
+                // Toggle Pages
+                page1.classList.remove('hidden');
+                page1.classList.add('active');
+                page2.classList.remove('active');
+                page2.classList.add('hidden');
+
+                window.scrollTo({ top: 250, behavior: 'smooth' });
+            } else {
+                // Style Active Button
+                tab2Btn.className = "flex-1 py-3 px-4 rounded-xl text-xs md:text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 text-brand-white bg-brand-orange shadow-md";
+                tab1Btn.className = "flex-1 py-3 px-4 rounded-xl text-xs md:text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 text-brand-lightGray hover:text-brand-white";
+                
+                // Toggle Pages
+                page2.classList.remove('hidden');
+                page2.classList.add('active');
+                page1.classList.remove('active');
+                page1.classList.add('hidden');
+
+                window.scrollTo({ top: 250, behavior: 'smooth' });
+            }
+        }
+    </script>
+
+</body>
+</html>
